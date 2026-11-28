@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load i18n labs_tags %}
+{% block title %}{% trans "Labs" %}{% endblock %}
+{% block content %}
+<main class="max-w-6xl mx-auto px-4 py-10">
+  <header class="mb-10">
+    <p class="text-thm-lime text-sm font-semibold tracking-widest uppercase">{% trans "Hands-on training" %}</p>
+    <h1 class="text-3xl md:text-4xl font-bold text-white mt-2">{% trans "Interactive Cyber Security Labs" %}</h1>
+    {% if participant %}<p class="text-slate-300 mt-2">{% blocktrans with name=participant.name %}Welcome, {{ name }}!{% endblocktrans %}</p>{% endif %}
+    <p class="text-thm-muted mt-3 max-w-2xl">{% trans "Learn by doing: every lab runs a safe, simulated environment right in your browser. Complete each task to unlock the next one." %}</p>
+  </header>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {% for card in cards %}{% with lab=card.lab %}
+    <a href="{% url 'labs:room' lab.slug %}" class="group rounded-2xl bg-thm-card border border-thm-line hover:border-thm-lime/60 transition overflow-hidden flex flex-col">
+      <div class="h-36 relative overflow-hidden {% if lab.module == 'offensive' %}bg-gradient-to-br from-rose-900/70 via-thm-card2 to-thm-panel{% else %}bg-gradient-to-br from-sky-900/70 via-thm-card2 to-thm-panel{% endif %}">
+        <div class="absolute inset-0 opacity-20 font-mono text-[10px] leading-3 p-3 text-thm-lime break-all select-none">{% for i in "x"|ljust:"12" %}01001000 01000001 01000011 01001011 {% endfor %}</div>
+        <div class="absolute bottom-4 start-5 flex items-center gap-3">
+          <span class="w-14 h-14 rounded-xl grid place-items-center {% if lab.module == 'offensive' %}bg-rose-500/20 text-rose-300{% else %}bg-sky-500/20 text-sky-300{% endif %} border border-white/10">
+            {% if lab.module == 'offensive' %}
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/></svg>
+            {% else %}
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            {% endif %}
+          </span>
+          <span class="text-xs uppercase tracking-widest text-white/70">{{ lab.get_module_display }}</span>
+        </div>
+      </div>
+      <div class="p-5 flex-1 flex flex-col">
+        <h2 class="text-xl font-bold text-white group-hover:text-thm-lime transition">{{ lab|tr:"title" }}</h2>
+        <p class="text-sm text-thm-muted mt-2 flex-1">{{ lab|tr:"summary" }}</p>
+        <div class="flex items-center gap-3 mt-4 text-xs text-thm-muted">
+          <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">{{ lab.get_difficulty_display }}</span>
+          <span>⏱ {{ lab.duration_minutes }} {% trans "min" %}</span>
+          <span>{{ lab.tasks.count }} {% trans "tasks" %}</span>
+          <span class="ms-auto">⌛ {% trans "Time limit" %}: {{ lab.time_limit_minutes }} {% trans "min" %}</span>
+        </div>
+        <div class="mt-4">
+          <div class="flex justify-between text-xs mb-1"><span class="text-thm-muted">{% trans "Progress" %}{% if card.best %} · 🏆 {% trans "Best time" %}: <span class="font-mono text-white" dir="ltr">{{ card.best }}</span>{% endif %}</span><span class="text-thm-lime font-semibold">{{ card.percent }}%</span></div>
+          <div class="h-2 rounded-full bg-thm-line overflow-hidden"><div class="h-full bg-thm-lime rounded-full" style="width: {{ card.percent }}%"></div></div>
+        </div>
+      </div>
+    </a>
+    {% endwith %}{% endfor %}
+
+  </div>
+</main>
+{% include "_footer.html" %}
+{% endblock %}

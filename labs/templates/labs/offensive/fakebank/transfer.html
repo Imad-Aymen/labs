@@ -1,0 +1,48 @@
+{% extends "labs/offensive/fakebank/base.html" %}
+{% block title %}FakeBank Admin — Bank Transfer{% endblock %}
+{% block body %}
+<header class="bg-[#111827] px-6 h-16 flex items-center gap-3 text-white">
+  <svg class="w-9 h-9" viewBox="0 0 48 48"><path d="M14 6 4 22l10 16 10-16Z" fill="#22c55e"/><path d="M24 6 14 22l10 16 10-16Z" fill="#0ea5e9"/><path d="M34 6 24 22l10 16 10-16Z" fill="#2563eb" opacity=".9"/></svg>
+  <span class="font-semibold text-lg">FakeBank</span>
+  <span class="ms-3 text-xs px-2 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-400/30 tracking-wide">INTERNAL · ADMIN</span>
+</header>
+
+<main class="max-w-xl mx-auto px-6 py-8">
+  <h1 class="text-2xl font-semibold text-slate-900">Bank Transfer</h1>
+  <p class="text-sm text-slate-500 mt-1 mb-6">Staff tool — deposit funds directly into a customer account.</p>
+
+  {% if error %}<div class="mb-4 rounded-lg bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm">{{ error }}</div>{% endif %}
+  {% if success %}<div class="mb-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 text-sm">✔ {{ success }}</div>{% endif %}
+
+  <form method="post" class="rounded-xl border shadow-sm p-6 space-y-5">
+    {% csrf_token %}
+    <div>
+      <label for="account" class="block text-sm font-semibold text-slate-700 mb-1">Account Number</label>
+      <select id="account" name="account" class="w-full rounded-lg border-slate-300 border px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+        <option value="">— Select account —</option>
+        {% for number, holder in accounts %}
+        <option value="{{ number }}" {% if selected == number %}selected{% endif %}>{{ number }} — {{ holder }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="amount" class="block text-sm font-semibold text-slate-700 mb-1">Amount to deposit ($)</label>
+      <input id="amount" name="amount" inputmode="decimal" value="{{ amount }}" placeholder="e.g. 2000"
+             class="w-full rounded-lg border-slate-300 border px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+    </div>
+    <button class="w-full rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold py-2.5">Deposit</button>
+  </form>
+  <p class="text-xs text-slate-400 mt-6 text-center">FakeBank internal tools v1.2 · Do not share this page</p>
+</main>
+
+{% if hacked %}
+<div id="hacked" class="fixed inset-0 bg-black/60 grid place-items-center p-4 z-50">
+  <div class="pop bg-[#0b1120] rounded-2xl p-8 text-center max-w-sm w-full shadow-2xl border border-emerald-500/40">
+    <div class="text-5xl mb-3">💸</div>
+    <p class="text-4xl font-extrabold tracking-wide text-[#22e55e] drop-shadow-[0_0_12px_rgba(34,229,94,.55)]">BANK HACKED</p>
+    <p class="text-slate-300 text-sm mt-4">Aymen's account balance is now positive.</p>
+    <button onclick="document.getElementById('hacked').remove()" class="mt-6 px-5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm">Close</button>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

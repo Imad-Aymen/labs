@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% load i18n labs_tags %}
+{% block title %}{% trans "Leaderboard" %}{% endblock %}
+{% block content %}
+<main class="max-w-5xl mx-auto px-4 py-10">
+  <header class="flex flex-col md:flex-row md:items-end gap-4 mb-6">
+    <div class="flex-1">
+      <p class="text-thm-lime text-sm font-semibold tracking-widest uppercase">{% trans "Rankings" %}</p>
+      <h1 class="text-3xl font-bold text-white mt-1">🏆 {% trans "Leaderboard" %}</h1>
+      <p class="text-thm-muted text-sm mt-2">{% trans "Ranked by completion, then by the time left on the clock." %}</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      {% for l in labs %}
+      <a href="?lab={{ l.slug }}" class="px-4 py-2 rounded-lg text-sm font-semibold border {% if l == lab %}bg-thm-lime text-slate-900 border-thm-lime{% else %}border-thm-line text-slate-300 hover:border-slate-500{% endif %}">{{ l|tr:"title" }}</a>
+      {% endfor %}
+    </div>
+  </header>
+
+  {% if lab %}
+  <p class="text-xs text-thm-muted mb-3">⏱ {% trans "Time limit" %}: {{ lab.time_limit_minutes }} {% trans "min" %}</p>
+  <div class="rounded-xl border border-thm-line bg-thm-card overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="text-xs text-thm-muted uppercase tracking-wider border-b border-thm-line">
+        <tr>
+          <th class="px-4 py-3 text-start">#</th>
+          <th class="px-4 py-3 text-start">{% trans "Name" %}</th>
+          <th class="px-4 py-3 text-start">{% trans "Status" %}</th>
+          <th class="px-4 py-3 text-start">{% trans "Progress" %}</th>
+          <th class="px-4 py-3 text-start">{% trans "Time used" %}</th>
+          <th class="px-4 py-3 text-start">{% trans "Time left" %}</th>
+          <th class="px-4 py-3 text-start">{% trans "Hints" %}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-thm-line">
+        {% for r in rows %}
+        <tr class="{% if r.me %}bg-thm-lime/5{% endif %}">
+          <td class="px-4 py-3 font-bold">{% if r.rank == 1 %}🥇{% elif r.rank == 2 %}🥈{% elif r.rank == 3 %}🥉{% else %}<span class="text-thm-muted">{{ r.rank }}</span>{% endif %}</td>
+          <td class="px-4 py-3 font-semibold text-white">{{ r.name }}{% if r.me %} <span class="text-xs text-thm-lime">({% trans "you" %})</span>{% endif %}</td>
+          <td class="px-4 py-3">
+            {% if r.status == "completed" %}<span class="text-xs px-2 py-0.5 rounded bg-thm-lime/15 text-thm-lime">✔ {% trans "Completed" %}</span>
+            {% elif r.status == "expired" %}<span class="text-xs px-2 py-0.5 rounded bg-thm-red/15 text-red-300">{% trans "Time's up" %}</span>
+            {% else %}<span class="text-xs px-2 py-0.5 rounded bg-amber-400/15 text-amber-300">{% trans "In progress" %}</span>{% endif %}
+          </td>
+          <td class="px-4 py-3 w-40"><div class="flex items-center gap-2"><div class="flex-1 h-1.5 rounded bg-thm-line"><div class="h-full rounded bg-thm-lime" style="width: {{ r.percent }}%"></div></div><span class="text-xs w-9 text-end">{{ r.percent }}%</span></div></td>
+          <td class="px-4 py-3 font-mono" dir="ltr">{{ r.used }}</td>
+          <td class="px-4 py-3 font-mono font-bold {% if r.status == 'completed' %}text-thm-lime{% elif r.status == 'expired' %}text-red-300{% else %}text-amber-300{% endif %}" dir="ltr">{{ r.remaining }}</td>
+          <td class="px-4 py-3 text-thm-muted">{{ r.hints }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="px-4 py-10 text-center text-thm-muted">{% trans "No attempts yet — be the first!" %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</main>
+{% include "_footer.html" %}
+{% endblock %}

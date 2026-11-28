@@ -1,0 +1,139 @@
+/* ==========================================================================
+   CyberLabs — custom styles on top of Tailwind (room UI + virtual desktop)
+   ========================================================================== */
+body { font-family: 'El Messiri', 'Ubuntu', system-ui, sans-serif; }
+html[dir="rtl"], html[dir="rtl"] body, html[dir="rtl"] button, html[dir="rtl"] input, html[dir="rtl"] select, html[dir="rtl"] textarea {
+  font-family: 'El Messiri', system-ui, sans-serif;
+}
+
+.thm-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.thm-scroll::-webkit-scrollbar-thumb { background: #2c3850; border-radius: 8px; border: 2px solid #0b1120; }
+.thm-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Task accordion ---------- */
+.task-card .task-body { display: none; }
+.task-card.is-open .task-body { display: block; }
+.task-card.is-open .chevron { transform: rotate(180deg); }
+.task-card .icon-done, .task-card .icon-lock { display: none; }
+.task-card.is-done .icon-done { display: block; }
+.task-card.is-done .icon-todo, .task-card.is-locked .icon-todo { display: none; }
+.task-card.is-locked .icon-lock { display: block; }
+.task-card.is-locked .task-header { opacity: .55; cursor: not-allowed; }
+.task-card.is-locked .env-icon { pointer-events: none; }
+.task-card.is-locked .task-content { display: none; }
+.task-card.is-locked .locked-note { display: flex; }
+.task-card.flash { animation: flash 1.2s ease; }
+@keyframes flash { 0%,100% { box-shadow: none; } 30% { box-shadow: 0 0 0 2px #a3ea2a; } }
+
+/* ---------- Task content (staff-authored HTML) ---------- */
+.thm-content { color: #d5dbe6; font-size: 15px; line-height: 1.7; }
+.thm-content p { margin: 0 0 .9rem; }
+.thm-content strong { color: #fff; }
+.thm-content code { background: #2a3447; color: #fff; padding: .1rem .4rem; border-radius: 4px;
+  font-family: 'Ubuntu Mono', ui-monospace, monospace; font-size: .92em; font-weight: 700; }
+.thm-content pre { background: #0f1626; border-radius: 8px; padding: 1rem 1.2rem; margin: 0 0 1rem; overflow-x: auto; direction: ltr; text-align: left; }
+.thm-content pre code { background: none; padding: 0; font-weight: 700; }
+.thm-content abbr { text-decoration: underline dotted; cursor: help; }
+.thm-content ul { list-style: disc; padding-inline-start: 1.4rem; margin-bottom: .8rem; }
+.btn-view-site { display: inline-flex; align-items: center; gap: .5rem; background: #a3ea2a; color: #0f172a;
+  font-weight: 600; font-size: 14px; padding: .45rem 1rem; border-radius: 6px; margin: .2rem 0 1rem; transition: filter .15s; }
+.btn-view-site:hover { filter: brightness(1.1); }
+.q-prompt ul { list-style: disc; padding-inline-start: 1.4rem; margin: .5rem 0; color: #d5dbe6; }
+.q-prompt p { margin-bottom: .5rem; }
+
+/* ---------- Questions ---------- */
+.submit-btn { background: #a3ea2a; color: #0f172a; }
+.submit-btn:hover { filter: brightness(1.08); }
+.submit-btn .ok-icon { display: none; }
+.question.is-solved .submit-btn { pointer-events: none; }
+.question.is-solved .submit-btn .ok-icon { display: block; }
+.question.is-solved .reveal-btn { display: none; }
+.submit-btn.is-wrong { background: #ff4d4f; color: #fff; }
+.question.shake { animation: shake .4s; }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+.choice:has(input:checked) { border-color: #88cc14; background: rgba(136, 204, 20, .12); }
+.choice:has(input:checked) .radio-dot { border-color: #a3ea2a; }
+.choice:has(input:checked) .radio-dot > span { transform: scale(1); }
+.question.is-solved .choice { cursor: default; }
+.feedback.ok { color: #a3ea2a; } .feedback.err { color: #ff6b6b; } .feedback.warn { color: #ffb547; }
+
+.rate-btn.is-active { background: #a3ea2a; color: #0f172a; border-color: #a3ea2a; }
+
+/* ---------- Virtual machine / desktop ---------- */
+.vm-wallpaper {
+  background:
+    radial-gradient(ellipse at 75% 85%, rgba(36, 95, 220, .9) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 10%, rgba(64, 140, 255, .85) 0%, transparent 60%),
+    linear-gradient(160deg, #3d8bff 0%, #2563eb 45%, #1d4ed8 70%, #1e3a8a 100%);
+}
+.vm-icon { width: 76px; }
+.vm-icon:hover .vm-icon-img, .vm-icon:focus .vm-icon-img { background: rgba(255,255,255,.15); }
+.vm-window { position: absolute; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); background: #1e1e1e;
+  min-width: 280px; min-height: 180px; }
+.vm-window.is-hidden { display: none; }
+.vm-window.is-max { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; }
+.vm-window.is-opening { animation: winOpen .18s ease-out; }
+@keyframes winOpen { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.vm-titlebar { height: 36px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative;
+  background: #242424; color: #eee; font-weight: 700; font-size: 13px; cursor: grab; }
+.vm-titlebar:active { cursor: grabbing; }
+.vm-winbtns { position: absolute; right: 8px; top: 0; height: 100%; display: flex; align-items: center; gap: 2px; }
+.vm-winbtns button { width: 28px; height: 24px; display: grid; place-items: center; border-radius: 6px; color: #ccc; }
+.vm-winbtns button:hover { background: rgba(255,255,255,.1); color: #fff; }
+.vm-winbtns button.close:hover { background: #e5484d; }
+.vm-resize { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; }
+.vm-task.is-running::after { content: ''; position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 2px; border-radius: 2px; background: #6ea8ff; }
+.vm-iframe-shield { position: absolute; inset: 0; display: none; }
+.is-dragging .vm-iframe-shield { display: block; }
+
+/* Terminal */
+.term { font-family: 'Ubuntu Mono', ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 14px; line-height: 1.35;
+  background: #0a0c14; color: #e6e6e6; }
+.term-line { white-space: pre-wrap; word-break: break-word; min-height: 1.35em; }
+.term-line.ok { color: #7ee787; } .term-line.err { color: #ff7b72; } .term-line.accent { color: #79c0ff; }
+.term-prompt-user { color: #4ade80; font-weight: 700; } .term-prompt-path { color: #60a5fa; font-weight: 700; }
+.term-input { background: transparent; border: 0; outline: none; color: #e6e6e6; caret-color: #e6e6e6; flex: 1; min-width: 0; font: inherit; padding: 0; }
+
+/* Boot overlay */
+.vm-boot-bar { animation: boot 2.2s ease-in-out forwards; }
+@keyframes boot { from { width: 0; } to { width: 100%; } }
+
+/* Mobile: env and tasks become two tabs */
+@media (max-width: 900px) {
+  #room.env-open #env-panel { width: 100% !important; }
+  #room.env-open #splitter { display: none !important; }
+  #room.env-open.show-env #tasks-panel { display: none; }
+  #room.env-open.show-tasks #env-panel { display: none !important; }
+  #room.env-open #mobile-switch { display: flex !important; }
+}
+#mobile-switch button.is-active { background: #a3ea2a; color: #0f172a; font-weight: 700; }
+
+/* Terminal text is selectable / copyable even though the desktop itself is not. */
+.term, .term * { -webkit-user-select: text; user-select: text; }
+.term .term-line::selection, .term .term-line *::selection { background: rgba(121,192,255,.35); }
+.vm-titlebar .term-copy { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; -webkit-user-select: none; user-select: none; font-weight: 600; }
+
+/* Countdown timer states */
+#tasks-list.not-started .task-card .task-header { opacity: .6; }
+#tasks-list.time-up .submit-btn, #tasks-list.time-up .hint-btn, #tasks-list.time-up .reveal-btn { opacity: .45; pointer-events: none; }
+
+/* Defensive lab — Cassidy helper card, "Why you're doing this" and intro art */
+.thm-content h3 { color: #fff; font-size: 1.3rem; font-weight: 500; margin: 1.2rem 0 .7rem; }
+.thm-content h3:first-child { margin-top: 0; }
+.intro-hero { display: flex; gap: 1.5rem; align-items: flex-start; }
+.intro-hero > div { flex: 1; }
+.intro-art { width: 170px; flex-shrink: 0; }
+@media (max-width: 640px) { .intro-art { display: none; } }
+.cassidy { display: flex; align-items: center; gap: 1.2rem; margin: 1.8rem 0 1rem; }
+.cassidy-avatar { width: 96px; height: 96px; flex-shrink: 0; }
+.cassidy-card { background: #1c2536; border: 1px solid #2c3a52; border-radius: 12px; padding: 1rem 1.2rem; max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.cassidy-card h4 { display: flex; align-items: center; gap: .5rem; color: #fff; font-weight: 700; margin-bottom: .5rem; }
+.cassidy-card h4 svg { color: #93a5c8; }
+.cassidy-card ol { list-style: decimal; padding-inline-start: 1.2rem; font-size: 13px; line-height: 1.6; color: #d5dbe6; }
+.cassidy-card li { margin-bottom: .35rem; }
+.thm-content details.why { margin: .8rem 0 0; }
+.thm-content details.why summary { cursor: pointer; font-size: 13px; font-style: italic; text-decoration: underline; color: #cbd5e1; }
+.thm-content details.why > div { margin-top: .6rem; padding: .8rem 1rem; border-inline-start: 3px solid #a3ea2a; background: #0f1626; border-radius: 6px; font-size: 14px; }

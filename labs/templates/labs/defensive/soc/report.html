@@ -1,0 +1,97 @@
+{% extends "labs/defensive/soc/base.html" %}
+{% block title %}SOC Incident Report — FakeBank{% endblock %}
+{% block body %}
+<header class="h-12 border-b border-[#1c2640] bg-[#0a1020] flex items-center px-5 gap-3 sticky top-0 z-20">
+  <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6"/></svg>
+  <span class="font-bold text-white">SOC Incident Report</span><span class="text-[11px] text-slate-500 border-s border-[#24304a] ps-3">Complete all highlighted fields to submit</span>
+</header>
+<main class="max-w-3xl mx-auto px-5 py-5">
+  <div class="rounded-lg border border-[#a3ea2a]/40 bg-[#a3ea2a]/5 px-4 py-3 text-[12px] text-slate-300 mb-5">
+    <span class="text-[#a3ea2a] font-bold">ⓘ How to complete this report:</span> Click each <span class="mono text-[#a3ea2a] border border-dashed border-[#a3ea2a]/60 rounded px-1">◎ Click to fill</span> button to populate it with the correct information from your investigation. Once all fields are filled, submit the report.
+  </div>
+  <div class="flex items-center justify-between text-[10px] tracking-wider mb-1.5"><span class="text-slate-500">REPORT COMPLETION</span><span class="text-[#a3ea2a] font-bold"><span id="filled">{{ filled }}</span> / {{ total }} fields filled</span></div>
+  <div class="h-1.5 rounded bg-[#1c2640] mb-6"><div id="bar" class="h-full rounded bg-[#a3ea2a] transition-all" style="width: {% widthratio filled total 100 %}%"></div></div>
+
+  <article class="rounded-xl border border-[#1c2640] bg-[#0b1222] p-6">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <div class="text-[10px] tracking-wider text-slate-500">FAKEBANK — SECURITY OPERATIONS CENTRE</div>
+        <h1 class="text-xl font-bold text-white mt-1">INCIDENT REPORT</h1>
+        <div class="text-[11px] mono text-slate-500 mt-1">REF: {{ stamp.ref }}</div>
+      </div>
+      <div class="text-end">
+        <span class="inline-block text-[10px] font-bold text-red-300 border border-red-500/60 bg-red-500/10 rounded px-2 py-0.5">CRITICAL</span>
+        <div class="text-[11px] mono text-slate-500 mt-2">{{ stamp.date }} — {{ stamp.time }} UTC</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 my-5 text-[10px] tracking-wider text-slate-500"><div class="h-px flex-1 bg-[#1c2640]"></div>REPORT DETAILS<div class="h-px flex-1 bg-[#1c2640]"></div></div>
+    <dl class="grid grid-cols-[150px_1fr] gap-y-3 text-[12px]">
+      <dt class="text-slate-500">Report Date</dt><dd>{{ stamp.date }}</dd>
+      <dt class="text-slate-500">Time of Incident</dt><dd class="mono">{{ stamp.time }} UTC</dd>
+      <dt class="text-slate-500">Analysts on Shift</dt><dd>Analyst, Cassidy</dd>
+      <dt class="text-slate-500">Classification</dt><dd>Critical</dd>
+      <dt class="text-slate-500">Status</dt><dd id="status">{% if submitted %}<span class="text-[#a3ea2a]">Submitted</span>{% else %}Open — Awaiting Submission{% endif %}</dd>
+    </dl>
+
+    <div class="flex items-center gap-3 my-5 text-[10px] tracking-wider text-slate-500"><div class="h-px flex-1 bg-[#1c2640]"></div>INCIDENT NARRATIVE<div class="h-px flex-1 bg-[#1c2640]"></div></div>
+    <div class="space-y-4 text-[13px] leading-8 text-slate-300">
+      <p>At <strong class="text-white">{{ stamp.time }} UTC</strong> on <strong class="text-white">{{ stamp.date }}</strong>, automated security monitoring systems at FakeBank detected a {% include "labs/defensive/soc/_fill.html" with key="attack_type" f=fields.attack_type %} attack against the organisation's internal systems.</p>
+      <p>The attack was traced back to the threat actor known as {% include "labs/defensive/soc/_fill.html" with key="actor" f=fields.actor %}, a group previously identified in our threat intelligence database as a high-risk credential theft group. The attack originated from IP address {% include "labs/defensive/soc/_fill.html" with key="ip" f=fields.ip %}, which has since been blocked at the perimeter firewall.</p>
+      <p>The attacker repeatedly attempted to sign in to the {% include "labs/defensive/soc/_fill.html" with key="username" f=fields.username %} account through the {% include "labs/defensive/soc/_fill.html" with key="page" f=fields.page %} page. The SOC team locked the affected account to stop the attack and updated the threat intelligence platform with the new activity.</p>
+    </div>
+
+    <div class="mt-6 pt-5 border-t border-[#1c2640]">
+      <div id="submitted" class="{% if not submitted %}hidden{% endif %} rounded-lg border border-[#a3ea2a]/50 bg-[#a3ea2a]/10 px-4 py-4 text-[#d9f99d]">
+        ✔ Report submitted successfully. Report identifier: <span id="report-id" class="mono font-bold text-[#a3ea2a] select-all">{{ submitted|default:"" }}</span><div class="text-[11px] text-slate-400 mt-1">You can now return to the room.</div>
+      </div>
+      <button id="submit" type="button" class="{% if submitted %}hidden{% endif %} w-full h-11 rounded-lg font-bold transition {% if filled == total %}bg-[#a3ea2a] text-slate-900 hover:brightness-110{% else %}bg-[#1c2640] text-slate-500 cursor-not-allowed{% endif %}" {% if filled != total %}disabled{% endif %}>Submit Incident Report</button>
+    </div>
+  </article>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+  const total = {{ total }};
+  function closeMenus() { document.querySelectorAll('.fill-menu').forEach((m) => m.classList.add('hidden')); }
+  document.addEventListener('click', (e) => { if (!e.target.closest('.fill')) closeMenus(); });
+  document.querySelectorAll('.fill').forEach(function (fill) {
+    const btn = fill.querySelector('.fill-btn');
+    if (!btn) return;
+    const menu = fill.querySelector('.fill-menu');
+    btn.addEventListener('click', () => { const open = menu.classList.contains('hidden'); closeMenus(); if (open) menu.classList.remove('hidden'); });
+    menu.querySelectorAll('[data-value]').forEach(function (opt) {
+      opt.addEventListener('click', async function () {
+        const data = await socPost('{% url "labs:defensive:api_report_fill" %}', { field: fill.dataset.fill, value: opt.dataset.value });
+        menu.classList.add('hidden');
+        if (!data.correct) {
+          btn.classList.add('shake', 'border-red-500', 'text-red-400');
+          setTimeout(() => btn.classList.remove('shake', 'border-red-500', 'text-red-400'), 700);
+          socToast(data.message, false);
+          return;
+        }
+        fill.innerHTML = '';
+        const v = document.createElement('span');
+        v.className = 'pop mono font-bold text-[#a3ea2a] border-b border-[#a3ea2a]/60 px-1';
+        v.textContent = opt.dataset.value;
+        fill.appendChild(v);
+        document.getElementById('filled').textContent = data.filled;
+        document.getElementById('bar').style.width = Math.round(100 * data.filled / total) + '%';
+        if (data.filled === total) {
+          const s = document.getElementById('submit');
+          s.disabled = false;
+          s.className = 'w-full h-11 rounded-lg font-bold transition bg-[#a3ea2a] text-slate-900 hover:brightness-110';
+        }
+      });
+    });
+  });
+  document.getElementById('submit').addEventListener('click', async function () {
+    const data = await socPost('{% url "labs:defensive:api_report_submit" %}', {});
+    if (!data.ok) { socToast(data.message, false); return; }
+    document.getElementById('report-id').textContent = data.id;
+    document.getElementById('submitted').classList.remove('hidden');
+    document.getElementById('status').innerHTML = '<span class="text-[#a3ea2a]">Submitted</span>';
+    this.classList.add('hidden');
+  });
+</script>
+{% endblock %}

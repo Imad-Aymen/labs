@@ -1,0 +1,45 @@
+{% load i18n labs_tags %}{% with q=qi.q %}
+<form class="question rounded-xl {% if q.kind == 'choice' %}border border-thm-line bg-thm-panel/60 p-5{% endif %} {% if qi.solved %}is-solved{% endif %}"
+      data-question="{{ q.id }}" data-kind="{{ q.kind }}" autocomplete="off" novalidate>
+  <div class="q-prompt text-sm md:text-[15px] text-slate-200 mb-3 {% if q.kind == 'choice' %}font-semibold text-white{% endif %}">{{ q|tr_html:"prompt" }}</div>
+
+  {% if q.kind == 'choice' %}
+    <div class="space-y-3 mb-4">
+      {% for c in qi.choices %}
+      <label class="choice relative flex items-center gap-3 px-4 py-3 rounded-lg border border-thm-line bg-thm-card cursor-pointer hover:border-slate-500 transition">
+        <input type="radio" name="q{{ q.id }}" value="{{ c.id }}"
+               class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
+               {% if qi.solved and c.is_correct %}checked{% endif %} {% if qi.solved %}disabled{% endif %}>
+        <span class="radio-dot w-5 h-5 rounded-full border-2 border-slate-400 grid place-items-center shrink-0 pointer-events-none">
+          <span class="w-2.5 h-2.5 rounded-full bg-thm-lime scale-0 transition"></span>
+        </span>
+        <span class="text-sm font-medium text-white pointer-events-none">{{ c|tr:"text" }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  {% else %}
+    <input type="text" name="answer" dir="ltr"
+           class="answer-input w-full rounded-md bg-[#2a3447] border border-thm-line focus:border-thm-lime focus:ring-0 outline-none px-4 py-2.5 text-sm text-white placeholder:text-slate-500 disabled:bg-[#3a4559] disabled:text-slate-400 mb-3"
+           placeholder="{% trans 'Answer format:' %} {{ q.answer_format }}"
+           {% if qi.solved %}value="{{ q|tr:'answer' }}" disabled{% endif %}>
+  {% endif %}
+
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" class="submit-btn inline-flex items-center gap-2 px-6 py-2 rounded-md text-sm font-semibold transition">
+      <svg class="ok-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>
+      <span class="label">{% if qi.solved %}{% trans "Correct Answer" %}{% else %}{% trans "Submit" %}{% endif %}</span>
+    </button>
+    {% if q.hint_en or q.hint_ar %}
+    <button type="button" class="hint-btn px-3 py-2 rounded-md bg-thm-amber text-slate-900 hover:brightness-110" title="{% trans 'Hint' %}">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>
+    </button>
+    {% endif %}
+    <span class="feedback text-sm"></span>
+  </div>
+
+  <div class="hint-panel hidden mt-3 rounded-lg border border-thm-amber/40 bg-thm-amber/10 px-4 py-3 text-sm text-amber-100">
+    <div class="flex items-center gap-2 text-thm-amber font-semibold mb-1">💡 {% trans "Hint" %}</div>
+    <div class="hint-text"></div>
+  </div>
+</form>
+{% endwith %}

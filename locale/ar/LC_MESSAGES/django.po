@@ -1,0 +1,363 @@
+#
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: base.html
+msgid "Labs"
+msgstr "المختبرات"
+
+#: base.html
+msgid "Leaderboard"
+msgstr "لوحة الصدارة"
+
+#: base.html
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#: _footer.html
+msgid "Developed by"
+msgstr "تطوير"
+
+#: home.html
+msgid "Hands-on training"
+msgstr "تدريب عملي"
+
+#: home.html
+msgid "Interactive Cyber Security Labs"
+msgstr "مختبرات تفاعلية في الأمن السيبراني"
+
+#: home.html
+msgid ""
+"Learn by doing: every lab runs a safe, simulated environment right in your "
+"browser. Complete each task to unlock the next one."
+msgstr ""
+"تعلّم بالممارسة: كل مختبر يشغّل بيئة محاكاة آمنة داخل متصفحك مباشرة. أكمل كل"
+" مهمة لفتح المهمة التالية."
+
+#: home.html
+msgid "min"
+msgstr "دقيقة"
+
+#: home.html
+msgid "tasks"
+msgstr "مهام"
+
+#: home.html
+msgid "Time limit"
+msgstr "الوقت المحدد"
+
+#: home.html
+msgid "Progress"
+msgstr "التقدم"
+
+#: home.html
+msgid "Best time"
+msgstr "أفضل وقت"
+
+#: home.html
+#, python-format
+msgid "Welcome, %(name)s!"
+msgstr "مرحبًا، %(name)s!"
+
+#: login.html
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: login.html
+msgid "Welcome to CyberLabs"
+msgstr "مرحبًا بك في CyberLabs"
+
+#: login.html
+msgid ""
+"Enter your name to start training. Your time on each lab is recorded on the "
+"leaderboard."
+msgstr "أدخل اسمك لبدء التدريب. يُسجَّل وقتك في كل مختبر على لوحة الصدارة."
+
+#: login.html
+msgid "Your name"
+msgstr "اسمك"
+
+#: login.html
+msgid "e.g. Imad Aymen"
+msgstr "مثال: عماد أيمن"
+
+#: login.html
+msgid "Start training"
+msgstr "ابدأ التدريب"
+
+#: login.html
+msgid "Each lab has a countdown timer that starts when you press \"Start Lab\"."
+msgstr "لكل مختبر عدّاد تنازلي يبدأ عند الضغط على \"ابدأ المختبر\"."
+
+#: login.html
+msgid "Finish faster to keep more time and climb the leaderboard."
+msgstr "أنهِ أسرع لتحتفظ بوقت أكثر وتتقدم في لوحة الصدارة."
+
+#: login.html
+msgid "Using the same name again resumes your progress."
+msgstr "استخدام الاسم نفسه مرة أخرى يستأنف تقدّمك."
+
+#: login.html
+msgid "View leaderboard"
+msgstr "عرض لوحة الصدارة"
+
+#: leaderboard.html
+msgid "Rankings"
+msgstr "الترتيب"
+
+#: leaderboard.html
+msgid "Ranked by completion, then by the time left on the clock."
+msgstr "الترتيب حسب الإكمال، ثم حسب الوقت المتبقي في العدّاد."
+
+#: leaderboard.html
+msgid "Name"
+msgstr "الاسم"
+
+#: leaderboard.html
+msgid "Status"
+msgstr "الحالة"
+
+#: leaderboard.html
+msgid "Time used"
+msgstr "الوقت المستغرق"
+
+#: leaderboard.html
+msgid "Time left"
+msgstr "الوقت المتبقي"
+
+#: leaderboard.html
+msgid "Hints"
+msgstr "التلميحات"
+
+#: leaderboard.html
+msgid "you"
+msgstr "أنت"
+
+#: leaderboard.html
+msgid "Completed"
+msgstr "مكتمل"
+
+#: leaderboard.html
+msgid "Time's up"
+msgstr "انتهى الوقت"
+
+#: leaderboard.html
+msgid "In progress"
+msgstr "قيد التنفيذ"
+
+#: leaderboard.html
+msgid "No attempts yet — be the first!"
+msgstr "لا توجد محاولات بعد — كن الأول!"
+
+#: room.html
+msgid "Close machine"
+msgstr "إغلاق الجهاز"
+
+#: room.html
+msgid "Drag to resize"
+msgstr "اسحب لتغيير الحجم"
+
+#: room.html
+msgid "Start Lab"
+msgstr "ابدأ المختبر"
+
+#: room.html
+msgid "Reset progress"
+msgstr "إعادة ضبط التقدم"
+
+#: room.html
+msgid "Room progress"
+msgstr "تقدم الغرفة"
+
+#: room.html
+msgid "Ready when you are!"
+msgstr "جاهز عندما تكون جاهزًا!"
+
+#: room.html
+msgid "Time's up!"
+msgstr "انتهى الوقت!"
+
+#: room.html
+msgid ""
+"Answers are locked. Press \"Reset progress\" to try again with a new timer."
+msgstr "الإجابات مقفلة. اضغط \"إعادة ضبط التقدم\" للمحاولة مجددًا بعدّاد جديد."
+
+#: room.html
+msgid "Room completed!"
+msgstr "اكتملت الغرفة!"
+
+#: room.html
+msgid "You answered every question in this room. Great work!"
+msgstr "لقد أجبت على جميع أسئلة هذه الغرفة. عمل رائع!"
+
+#: room.html
+msgid "How likely are you to recommend this room to others?"
+msgstr "ما مدى احتمال أن توصي بهذه الغرفة للآخرين؟"
+
+#: room.html
+msgid "Environment"
+msgstr "البيئة"
+
+#: room.html
+msgid "Tasks"
+msgstr "المهام"
+
+#: room.html
+#, python-format
+msgid ""
+"Your %(t)s countdown starts when you press \"Start Lab\". The time you have "
+"left is shown on the leaderboard."
+msgstr ""
+"يبدأ العدّاد التنازلي (%(t)s) عند الضغط على \"ابدأ المختبر\". يظهر الوقت "
+"المتبقي لك على لوحة الصدارة."
+
+#: task.html
+msgid "Task"
+msgstr "المهمة"
+
+#: task.html
+msgid "View Site"
+msgstr "عرض الموقع"
+
+#: task.html
+msgid "Complete the previous task to unlock this one."
+msgstr "أكمل المهمة السابقة لفتح هذه المهمة."
+
+#: task.html
+msgid "Answer the questions below"
+msgstr "أجب عن الأسئلة أدناه"
+
+#: question.html
+msgid "Answer format:"
+msgstr "صيغة الإجابة:"
+
+#: question.html
+msgid "Correct Answer"
+msgstr "إجابة صحيحة"
+
+#: question.html
+msgid "Submit"
+msgstr "إرسال"
+
+#: question.html
+msgid "Hint"
+msgstr "تلميح"
+
+#: question.html
+msgid "Show answer"
+msgstr "إظهار الإجابة"
+
+#: question.html
+msgid "Answer"
+msgstr "الإجابة"
+
+#: environment.html
+msgid "Starting virtual machine…"
+msgstr "جارٍ تشغيل الجهاز الافتراضي…"
+
+#: environment.html
+msgid "Copied!"
+msgstr "تم النسخ!"
+
+#: environment.html
+msgid "Copy the selection (or all output) — Ctrl+Shift+C"
+msgstr "انسخ النص المحدد (أو كل المخرجات) — Ctrl+Shift+C"
+
+#: environment.html
+msgid "Copy"
+msgstr "نسخ"
+
+#: environment.html
+msgid "Connecting to the SOC workstation…"
+msgstr "جارٍ الاتصال بمحطة عمل SOC…"
+
+#: environment.html
+msgid "Use a \"View Site\" button to open a tool."
+msgstr "استخدم زر \"View Site\" لفتح أداة."
+
+#: views.py
+msgid "Incorrect answer, try again."
+msgstr "إجابة خاطئة، حاول مرة أخرى."
+
+#: views.py
+msgid "Please enter a name between 2 and 40 characters."
+msgstr "يرجى إدخال اسم بين 2 و40 حرفًا."
+
+#: views.py
+msgid "Please select an option."
+msgstr "يرجى اختيار خيار."
+
+#: views.py
+msgid "Please enter an answer."
+msgstr "يرجى إدخال إجابة."
+
+#: views.py
+msgid "Hide answer"
+msgstr "إخفاء الإجابة"
+
+#: views.py
+msgid "New task unlocked!"
+msgstr "تم فتح مهمة جديدة!"
+
+#: views.py
+msgid "Press \"Start Lab\" to start your timer first."
+msgstr "اضغط \"ابدأ المختبر\" لتشغيل العدّاد أولًا."
+
+#: views.py
+msgid "Reset all progress for this room? Your timer will restart."
+msgstr "إعادة ضبط كل التقدم في هذه الغرفة؟ سيُعاد تشغيل العدّاد."
+
+#: views.py
+msgid "Reveal the answer? Try the hint first!"
+msgstr "إظهار الإجابة؟ جرّب التلميح أولًا!"
+
+#: views.py
+msgid "Network error, please try again."
+msgstr "خطأ في الشبكة، يرجى المحاولة مرة أخرى."
+
+#: views.py
+msgid "Thanks for your feedback!"
+msgstr "شكرًا على ملاحظاتك!"
+
+#: views.py
+msgid "Time's up! Reset the room to try again."
+msgstr "انتهى الوقت! أعد ضبط الغرفة للمحاولة مجددًا."
+
+#: views.py
+msgid "Complete the previous task first."
+msgstr "أكمل المهمة السابقة أولًا."
+
+#: views.py
+msgid "No hint for this question."
+msgstr "لا يوجد تلميح لهذا السؤال."
+
+#: views.py
+msgid "Complete the required step in the lab environment first."
+msgstr "أكمل الخطوة المطلوبة في بيئة المختبر أولًا."
+
+#: models.py
+msgid "Offensive Security"
+msgstr "الأمن الهجومي"
+
+#: models.py
+msgid "Defensive Security"
+msgstr "الأمن الدفاعي"
+
+#: models.py
+msgid "Easy"
+msgstr "سهل"
+
+#: models.py
+msgid "Medium"
+msgstr "متوسط"
+
+#: models.py
+msgid "Hard"
+msgstr "صعب"
+
+#: utils.py
+msgid "Please sign in first."
+msgstr "يرجى تسجيل الدخول أولًا."

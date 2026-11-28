@@ -1,0 +1,99 @@
+{% extends "labs/defensive/soc/base.html" %}
+{% block title %}Account Management — FakeBank SOC{% endblock %}
+{% block body %}
+<header class="h-14 border-b border-[#1c2640] bg-[#0a1020] flex items-center px-5 gap-3 sticky top-0 z-20">
+  <span class="text-amber-300"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/></svg></span>
+  <div><div class="font-bold text-white leading-tight">Account Management</div><div class="text-[10px] text-slate-500">User administration &amp; access control</div></div>
+  <span class="ms-auto text-[11px] font-semibold px-3 py-1 rounded-full border border-[#a3ea2a]/60 text-[#a3ea2a]">● Live</span>
+</header>
+<main class="max-w-3xl mx-auto px-5 py-5">
+  <div id="banner">
+    {% if flag %}
+    <div class="mb-4 rounded-lg border border-[#a3ea2a]/50 bg-[#a3ea2a]/10 px-4 py-3 text-[#d9f99d]">✔ Account {{ target }} has been locked. <span class="mono font-bold text-[#a3ea2a] select-all">{{ flag }}</span></div>
+    {% endif %}
+  </div>
+  <div class="rounded-xl border border-[#1c2640] bg-[#0b1222] overflow-hidden">
+    <table class="w-full">
+      <thead class="text-[10px] tracking-wider text-slate-500 border-b border-[#1c2640]">
+        <tr><th class="text-start px-4 py-3">USERNAME</th><th class="text-start px-3">COUNTRY</th><th class="text-start px-3">LAST LOGIN</th><th class="text-center px-3">LOGINS</th><th class="text-center px-3">MANAGE</th></tr>
+      </thead>
+      <tbody class="divide-y divide-[#1c2640]">
+        {% for username, cc, country, last, logins, email, role, note in accounts %}
+        <tr data-row="{{ username }}" class="hover:bg-white/[.02]">
+          <td class="px-4 py-3">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full grid place-items-center text-[11px] font-bold {% if username == target %}bg-amber-400/15 text-amber-300 border border-amber-400/40{% else %}bg-slate-700/50 text-slate-300 border border-slate-600{% endif %}">{{ username|first|upper }}</span>
+              <span class="mono font-bold select-all {% if username == target %}text-amber-300{% else %}text-white{% endif %}">{{ username }}</span>
+              <span class="locked-badge {% if username not in locked %}hidden{% endif %} text-[10px] font-bold text-red-300 border border-red-500/50 rounded px-1.5 py-0.5">LOCKED</span>
+            </div>
+          </td>
+          <td class="px-3 whitespace-nowrap"><span class="text-slate-400 text-[11px] me-1">{{ cc }}</span><span class="text-sky-300">{{ country }}</span></td>
+          <td class="px-3 mono text-slate-300 whitespace-nowrap">{{ last }}</td>
+          <td class="px-3 text-center text-slate-400">{{ logins }}</td>
+          <td class="px-3">
+            <div class="flex items-center justify-center gap-2">
+              <button type="button" data-view="{{ forloop.counter0 }}" title="View details" class="w-7 h-7 rounded border border-slate-600/70 bg-slate-700/30 grid place-items-center text-slate-400 hover:text-white"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              <button type="button" data-lock="{{ username }}" title="Disable account" class="lock-btn w-7 h-7 rounded border grid place-items-center {% if username in locked %}border-red-500/70 bg-red-500/20 text-red-300{% elif username == target %}border-amber-400 text-amber-300 bg-amber-400/10 shadow-[0_0_10px_rgba(251,191,36,.35)]{% else %}border-slate-600/70 bg-slate-700/30 text-slate-400 hover:text-white{% endif %}"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<div id="details" class="hidden fixed inset-0 bg-black/60 grid place-items-center p-4 z-40">
+  <div class="pop w-full max-w-sm rounded-xl border border-[#24304a] bg-[#0b1222] p-5">
+    <div class="flex items-center justify-between mb-3"><h3 id="d-user" class="mono font-bold text-white"></h3><button data-close class="text-slate-400 hover:text-white">✕</button></div>
+    <dl class="space-y-2 text-[12px]">
+      <div class="flex justify-between"><dt class="text-slate-500">Email</dt><dd id="d-email" class="mono select-all"></dd></div>
+      <div class="flex justify-between"><dt class="text-slate-500">Role</dt><dd id="d-role"></dd></div>
+      <div class="flex justify-between"><dt class="text-slate-500">Country</dt><dd id="d-country"></dd></div>
+    </dl>
+    <p id="d-note" class="mt-4 text-[12px] rounded-lg px-3 py-2"></p>
+  </div>
+</div>
+{{ accounts|json_script:"accounts-data" }}
+{% endblock %}
+{% block scripts %}
+<script>
+  const accounts = JSON.parse(document.getElementById('accounts-data').textContent);
+  const target = '{{ target }}';
+  document.querySelectorAll('[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const a = accounts[+b.dataset.view];
+      document.getElementById('d-user').textContent = a[0];
+      document.getElementById('d-email').textContent = a[5];
+      document.getElementById('d-role').textContent = a[6];
+      document.getElementById('d-country').textContent = a[2];
+      const n = document.getElementById('d-note');
+      n.textContent = a[7];
+      n.className = 'mt-4 text-[12px] rounded-lg px-3 py-2 ' + (a[0] === target ? 'bg-red-500/10 text-red-200 border border-red-500/40' : 'bg-slate-700/30 text-slate-300');
+      document.getElementById('details').classList.remove('hidden');
+    });
+  });
+  document.querySelectorAll('[data-close], #details').forEach(function (el) {
+    el.addEventListener('click', function (e) { if (e.target === el) document.getElementById('details').classList.add('hidden'); });
+  });
+  document.querySelectorAll('[data-lock]').forEach(function (b) {
+    b.addEventListener('click', async function () {
+      const user = b.dataset.lock;
+      const data = await socPost('{% url "labs:defensive:api_lock" %}', { username: user });
+      const row = document.querySelector('[data-row="' + user + '"]');
+      if (!data.ok) { row.classList.add('shake'); setTimeout(() => row.classList.remove('shake'), 400); socToast(data.message, false); return; }
+      row.querySelector('.locked-badge').classList.remove('hidden');
+      b.className = 'lock-btn w-7 h-7 rounded border grid place-items-center border-red-500/70 bg-red-500/20 text-red-300';
+      document.getElementById('banner').innerHTML = '';
+      const div = document.createElement('div');
+      div.className = 'pop mb-4 rounded-lg border border-[#a3ea2a]/50 bg-[#a3ea2a]/10 px-4 py-3 text-[#d9f99d]';
+      div.append('✔ ' + data.message + ' ');
+      const flag = document.createElement('span');
+      flag.className = 'mono font-bold text-[#a3ea2a] select-all';
+      flag.textContent = data.flag;
+      div.appendChild(flag);
+      document.getElementById('banner').appendChild(div);
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "labs/defensive/soc/base.html" %}
+{% block title %}Network Monitor — FakeBank SOC{% endblock %}
+{% block body %}
+{% include "labs/defensive/soc/_monitor_nav.html" %}
+<main class="max-w-4xl mx-auto px-5 py-5">
+  <div class="flex items-center justify-between mb-3"><h1 class="font-bold text-white text-base">Network Monitor</h1><span class="text-[11px] text-[#a3ea2a]">● Live capture</span></div>
+  <div class="rounded-lg border border-[#1c2640] overflow-hidden">
+    <table class="w-full text-[12px]">
+      <thead class="bg-[#0b1222] text-[10px] tracking-wider text-slate-500"><tr><th class="text-start px-3 py-2">TIME</th><th class="text-start px-3 py-2">SOURCE</th><th class="text-start px-3 py-2">DESTINATION</th><th class="text-start px-3 py-2">REQUEST</th><th class="text-start px-3 py-2">STATUS</th><th class="text-start px-3 py-2">INFO</th></tr></thead>
+      <tbody class="divide-y divide-[#141c30] mono select-text">
+        {% for t, src, dst, port, req, code, info in rows %}
+        <tr class="{% if code == 401 %}text-red-200/90{% else %}text-slate-400{% endif %}">
+          <td class="px-3 py-1.5">{{ t }}</td><td class="px-3 py-1.5">{{ src }}</td><td class="px-3 py-1.5">{{ dst }}:{{ port }}</td>
+          <td class="px-3 py-1.5">{{ req }}</td><td class="px-3 py-1.5">{{ code }}</td><td class="px-3 py-1.5 font-sans">{{ info }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+{% endblock %}

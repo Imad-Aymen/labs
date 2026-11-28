@@ -1,0 +1,124 @@
+{% load i18n %}{% url 'labs:offensive:fakebank_home' as fakebank_root %}
+{# Offensive lab virtual machine: "TryHackMe OS" desktop with Firefox (FakeBank) and a Terminal #}
+<div id="vm" class="vm absolute inset-0 flex flex-col select-none text-white"
+     data-terminal-url="{% url 'labs:offensive:terminal' %}"
+     data-sites='{"fakebank.thm": "{{ fakebank_root }}"}'
+     data-home="http://fakebank.thm/"
+     data-autostart="browser">
+
+  {# ---- Boot overlay ---- #}
+  <div id="vm-boot" class="absolute inset-0 z-50 bg-[#0b1120] grid place-items-center">
+    <div class="w-72 text-center">
+      <svg class="w-14 h-14 mx-auto mb-4 text-thm-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      <p class="font-semibold mb-1">{% trans "Starting virtual machine…" %}</p>
+      <p class="text-xs text-thm-muted mb-4 font-mono">TryHackMe OS v3.0.1 LTS</p>
+      <div class="h-1.5 rounded-full bg-thm-line overflow-hidden"><div class="vm-boot-bar h-full bg-thm-lime"></div></div>
+    </div>
+  </div>
+
+  {# ---- Top bar ---- #}
+  <div class="h-8 shrink-0 bg-[#1b1b1d] flex items-center px-3 gap-3 text-[13px] relative z-40">
+    <span class="font-semibold text-white/90">Desktop</span>
+    <div class="flex items-center gap-1 ms-2">
+      <button class="vm-task relative w-8 h-7 grid place-items-center rounded hover:bg-white/10" data-open="browser" title="Mozilla Firefox">
+        {% include "labs/offensive/_icon_firefox.html" with size="w-5 h-5" %}
+      </button>
+      <button class="vm-task relative w-8 h-7 grid place-items-center rounded hover:bg-white/10" data-open="terminal" title="Terminal">
+        <span class="w-5 h-5 rounded bg-black border border-white/30 text-[8px] font-mono grid place-items-center leading-none">&gt;_</span>
+      </button>
+    </div>
+    <div class="ms-auto flex items-center gap-2.5 text-white/80">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9"/></svg>
+      <span id="vm-clock" class="font-semibold text-white tabular-nums">00:00</span>
+    </div>
+  </div>
+
+  {# ---- Desktop ---- #}
+  <div id="vm-desktop" class="vm-wallpaper relative flex-1 overflow-hidden">
+    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 600" preserveAspectRatio="none">
+      <path d="M-20 260 C 180 170, 420 150, 640 300 S 820 560, 790 640" fill="none" stroke="#0b1530" stroke-width="10" opacity=".85"/>
+      <path d="M560 250 C 690 330, 760 470, 700 640" fill="none" stroke="#0b1530" stroke-width="5" opacity=".7"/>
+      <path d="M380 0 C 460 120, 520 160, 560 250" fill="none" stroke="#9ec5ff" stroke-width="1.5" opacity=".25"/>
+    </svg>
+
+    <div class="absolute top-3 left-3 flex flex-col gap-3 z-10">
+      <button class="vm-icon flex flex-col items-center gap-1 text-center rounded p-1 focus:outline-none" data-open="browser">
+        <span class="vm-icon-img w-12 h-12 grid place-items-center rounded-lg">{% include "labs/offensive/_icon_firefox.html" with size="w-10 h-10" %}</span>
+        <span class="text-[11px] leading-tight text-white drop-shadow">Mozilla Firefox</span>
+      </button>
+      <button class="vm-icon flex flex-col items-center gap-1 text-center rounded p-1 focus:outline-none" data-open="terminal">
+        <span class="vm-icon-img w-12 h-12 grid place-items-center rounded-lg"><span class="w-10 h-10 rounded-lg bg-[#111] border-2 border-white/40 font-mono text-xs grid place-items-center">&gt;_</span></span>
+        <span class="text-[11px] leading-tight text-white drop-shadow">Terminal</span>
+      </button>
+    </div>
+
+    {# ---- Firefox window ---- #}
+    <div class="vm-window is-hidden" data-app="browser" style="left: 14%; top: 7%; width: 80%; height: 88%;">
+      <div class="vm-titlebar">
+        <span>Mozilla Firefox</span>
+        <div class="vm-winbtns">
+          <button data-win="min" title="Minimise"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg></button>
+          <button data-win="max" title="Maximise"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button>
+          <button data-win="close" class="close" title="Close"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+      <div class="h-10 shrink-0 bg-[#2b2a33] flex items-center gap-1 px-2">
+        <button data-nav="back" class="w-8 h-8 grid place-items-center rounded hover:bg-white/10 text-white/80" title="Back"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button data-nav="forward" class="w-8 h-8 grid place-items-center rounded hover:bg-white/10 text-white/80" title="Forward"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button data-nav="reload" class="w-8 h-8 grid place-items-center rounded hover:bg-white/10 text-white/80" title="Reload"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+        <button data-nav="home" class="w-8 h-8 grid place-items-center rounded hover:bg-white/10 text-white/80" title="Home"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg></button>
+        <form class="browser-form flex-1 ms-1" autocomplete="off">
+          <div class="flex items-center gap-2 h-8 rounded-md bg-[#1c1b22] border border-transparent focus-within:border-[#00ddff] px-3">
+            <svg class="w-3.5 h-3.5 text-white/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input class="browser-url flex-1 min-w-0 bg-transparent outline-none text-[13px] text-white select-text" spellcheck="false" value="http://fakebank.thm/">
+          </div>
+        </form>
+      </div>
+      <div class="relative flex-1 bg-white">
+        <iframe class="browser-frame absolute inset-0 w-full h-full border-0" title="Browser"></iframe>
+        <div class="browser-error hidden absolute inset-0 bg-[#f9f9fb] text-[#15141a] p-10 overflow-auto">
+          <div class="max-w-md mx-auto mt-6">
+            <div class="text-5xl mb-4">🦊</div>
+            <h2 class="text-2xl font-bold mb-3">Hmm. We’re having trouble finding that site.</h2>
+            <p class="text-sm mb-3">We can’t connect to the server at <strong class="browser-error-host"></strong>.</p>
+            <p class="text-sm font-semibold mb-1">If you entered the right address, you can:</p>
+            <ul class="text-sm list-disc ps-5 space-y-1 text-[#5b5b66]">
+              <li>Try again later</li><li>Check your network connection</li>
+              <li>This lab only has access to <strong>http://fakebank.thm</strong></li>
+            </ul>
+            <button data-nav="reload" class="mt-6 px-4 py-2 rounded bg-[#0061e0] text-white text-sm font-semibold">Try Again</button>
+          </div>
+        </div>
+        <div class="vm-iframe-shield"></div>
+      </div>
+      <div class="vm-resize"></div>
+    </div>
+
+    {# ---- Terminal window ---- #}
+    <div class="vm-window is-hidden" data-app="terminal" style="left: 10%; top: 18%; width: 78%; height: 60%;">
+      <div class="vm-titlebar">
+        <span>Terminal</span>
+        <button type="button" data-term-copy data-copied="{% trans 'Copied!' %}" class="term-copy inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-slate-200" title="{% trans 'Copy the selection (or all output) — Ctrl+Shift+C' %}">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="label">{% trans "Copy" %}</span></button>
+        <div class="vm-winbtns">
+          <button data-win="min" title="Minimise"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg></button>
+          <button data-win="max" title="Maximise"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button>
+          <button data-win="close" class="close" title="Close"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+      <div class="term flex-1 overflow-y-auto thm-scroll p-3 cursor-text select-text" data-terminal>
+        <div class="term-output"></div>
+        <form class="term-form flex items-start gap-0" autocomplete="off">
+          <span class="term-prompt whitespace-pre"><span class="term-prompt-user">user@thm</span>:<span class="term-prompt-path">~</span># </span>
+          <input class="term-input" spellcheck="false" autocapitalize="off" aria-label="Terminal input">
+        </form>
+      </div>
+      <div class="vm-resize"></div>
+    </div>
+  </div>
+</div>
+<template id="term-welcome">Welcome to TryHackMe OS v3.0.1 LTS (GNU/Linux 6.8.0-1017-x86_64)
+© 2026 TryHackMe LTD. All rights reserved.
+Type 'help' to list the available commands.</template>

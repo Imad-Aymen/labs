@@ -1,0 +1,43 @@
+{% load i18n static %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}<!DOCTYPE html>
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}CyberLabs{% endblock %} · Elite Code</title>
+  <link rel="icon" href="{% static 'labs/img/elite-code-dark.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+  {# Tailwind compiled locally (see tailwind.config.js) — no CDN needed #}
+  <link rel="stylesheet" href="{% static 'labs/css/tailwind.css' %}">
+  <link rel="stylesheet" href="{% static 'labs/css/labs.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="h-full bg-thm-bg text-slate-200 font-sans antialiased {% block body_class %}{% endblock %}">
+  {% block nav %}
+  <nav class="h-14 shrink-0 bg-thm-panel border-b border-thm-line flex items-center px-3 md:px-4 gap-3 md:gap-5 relative z-30">
+    <a href="{% url 'labs:home' %}" class="flex items-center gap-2.5 shrink-0" title="Elite Code — Imad Aymen">
+      <img src="{% static 'labs/img/elite-code-dark.png' %}" alt="Elite Code" class="h-8 w-auto">
+      <span class="hidden sm:inline font-bold text-white border-s border-thm-line ps-2.5">Cyber<span class="text-thm-lime">Labs</span></span>
+    </a>
+    <a href="{% url 'labs:home' %}" class="text-sm text-thm-muted hover:text-white">{% trans "Labs" %}</a>
+    <a href="{% url 'labs:leaderboard' %}" class="text-sm text-thm-muted hover:text-white">🏆 <span class="hidden md:inline">{% trans "Leaderboard" %}</span></a>
+    <div class="ms-auto flex items-center gap-2 md:gap-3">
+      {% block nav_right %}{% endblock %}
+      {% if LANG == "ar" %}
+        <a href="{% url 'labs:set_language' 'en' %}?next={{ request.get_full_path|urlencode }}" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-thm-line hover:border-thm-lime hover:text-thm-lime">EN</a>
+      {% else %}
+        <a href="{% url 'labs:set_language' 'ar' %}?next={{ request.get_full_path|urlencode }}" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-thm-line hover:border-thm-lime hover:text-thm-lime" style="font-family: 'El Messiri', sans-serif">العربية</a>
+      {% endif %}
+      {% if participant %}
+        <span class="hidden md:flex items-center gap-2 text-sm text-slate-300"><span class="w-7 h-7 rounded-full bg-violet-600/30 border border-violet-400/40 grid place-items-center text-xs font-bold text-violet-200">{{ participant.name|first|upper }}</span>{{ participant.name }}</span>
+        <a href="{% url 'labs:logout' %}" class="text-xs text-thm-muted hover:text-white" title="{% trans 'Sign out' %}">⎋ <span class="hidden lg:inline">{% trans "Sign out" %}</span></a>
+      {% endif %}
+    </div>
+  </nav>
+  {% endblock %}
+  {% block content %}{% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

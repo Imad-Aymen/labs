@@ -1,0 +1,12 @@
+<nav class="h-11 border-b border-[#1c2640] bg-[#0a1020] flex items-center px-4 gap-1 sticky top-0 z-20">
+  <a href="{% url 'labs:defensive:events' %}" class="h-full inline-flex items-center gap-1.5 px-3 border-b-2 {% if active == 'events' %}border-[#a3ea2a] text-[#a3ea2a]{% else %}border-transparent text-slate-500 hover:text-slate-300{% endif %}">
+    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 10v5M12 18h.01"/></svg>Event Management</a>
+  <a href="{% url 'labs:defensive:dashboard' %}" class="h-full inline-flex items-center gap-1.5 px-3 border-b-2 {% if active == 'dashboard' %}border-[#a3ea2a] text-[#a3ea2a]{% else %}border-transparent text-slate-500 hover:text-slate-300{% endif %}">
+    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Security Dashboard</a>
+  <a href="{% url 'labs:defensive:network' %}" class="h-full inline-flex items-center gap-1.5 px-3 border-b-2 {% if active == 'network' %}border-[#a3ea2a] text-[#a3ea2a]{% else %}border-transparent text-slate-500 hover:text-slate-300{% endif %}">
+    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/></svg>Network Monitor</a>
+  <div class="ms-auto flex items-center gap-3">
+    <span class="relative text-slate-400"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-[#a3ea2a] text-[9px] text-slate-900 font-bold grid place-items-center">2</span></span>
+    <span class="relative text-slate-400"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3Z"/></svg><span class="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-red-500 text-[9px] text-white font-bold grid place-items-center">1</span></span>
+  </div>
+</nav>

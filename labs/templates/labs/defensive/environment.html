@@ -1,0 +1,36 @@
+{% load i18n %}
+{# Defensive lab: SOC analyst workstation with one tab per tool (opened by the "View Site" buttons). #}
+<div id="vm" class="vm absolute inset-0 flex flex-col bg-[#070b17] text-white" data-env="workspace" data-autostart="events"
+     data-tabs='[
+       {"id": "events",   "title": "Defensive Security C101 (1)", "label": "Event Management",   "src": "{% url 'labs:defensive:events' %}"},
+       {"id": "accounts", "title": "Defensive Security C101 (2)", "label": "Account Management", "src": "{% url 'labs:defensive:accounts' %}"},
+       {"id": "intel",    "title": "Defensive Security C101 (3)", "label": "Threat Intelligence","src": "{% url 'labs:defensive:intel' %}"},
+       {"id": "report",   "title": "Defensive Security C101 (4)", "label": "Incident Report",    "src": "{% url 'labs:defensive:report' %}"}
+     ]'>
+
+  <div id="vm-boot" class="absolute inset-0 z-50 bg-[#0b1120] grid place-items-center">
+    <div class="w-72 text-center">
+      <svg class="w-14 h-14 mx-auto mb-4 text-thm-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 3 6v6c0 5.5 3.8 9.7 9 10 5.2-.3 9-4.5 9-10V6l-9-4Z"/></svg>
+      <p class="font-semibold mb-1">{% trans "Connecting to the SOC workstation…" %}</p>
+      <p class="text-xs text-thm-muted mb-4 font-mono">FakeBank SOC · Cyber101</p>
+      <div class="h-1.5 rounded-full bg-thm-line overflow-hidden"><div class="vm-boot-bar h-full bg-thm-lime"></div></div>
+    </div>
+  </div>
+
+  <div class="h-12 shrink-0 flex items-center px-4 gap-3 border-b border-[#1c2640] bg-[#0b1120]">
+    <h2 class="text-base md:text-lg font-semibold text-white truncate">Defensive Security Intro <span class="text-thm-muted font-normal">Cyber101</span></h2>
+    <div class="ms-auto flex items-center gap-2">
+      <button data-ws="reload" class="w-8 h-8 grid place-items-center rounded-md border border-[#24304a] text-slate-300 hover:text-white hover:border-slate-500" title="Reload">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+      <button data-ws="fullscreen" class="w-8 h-8 grid place-items-center rounded-md border border-[#24304a] text-slate-300 hover:text-white hover:border-slate-500" title="Full screen">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+
+  <div class="ws-frames relative flex-1 min-h-0 bg-[#070b17]">
+    <div class="ws-empty absolute inset-0 grid place-items-center text-thm-muted text-sm">{% trans "Use a \"View Site\" button to open a tool." %}</div>
+    <div class="vm-iframe-shield"></div>
+  </div>
+
+  <div class="ws-taskbar h-9 shrink-0 flex items-center gap-1 px-2 bg-[#1e2433] border-t border-black/40 overflow-x-auto"></div>
+</div>

@@ -1,0 +1,150 @@
+{% extends "labs/defensive/soc/base.html" %}
+{% block title %}Threat Intelligence — FakeBank SOC{% endblock %}
+{% block body %}
+<header class="h-14 border-b border-[#1c2640] bg-[#0a1020] flex items-center px-5 gap-3 sticky top-0 z-20">
+  <span class="text-[#a3ea2a]"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 6v6c0 5.5 3.8 9.7 9 10 5.2-.3 9-4.5 9-10V6l-9-4Z"/><circle cx="12" cy="11" r="3"/></svg></span>
+  <div><div class="font-bold text-white leading-tight">Threat Intelligence Platform</div><div class="text-[10px] text-slate-500">FakeBank SOC · Known threat actors</div></div>
+</header>
+<main class="max-w-4xl mx-auto px-5 py-5">
+  <p class="text-center text-[12px] text-slate-500 mb-2">Enter the name of an attacker to search FakeBank's systems</p>
+  <div class="flex gap-2 max-w-xl mx-auto mb-5">
+    <div class="flex-1 flex items-center gap-2 h-10 rounded-lg border border-[#24304a] bg-[#0b1222] px-3 focus-within:border-[#a3ea2a]">
+      <svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" class="flex-1 bg-transparent outline-none text-white" placeholder="e.g. ShadowFigures" autocomplete="off" spellcheck="false">
+      <button id="clear" type="button" class="text-slate-500 hover:text-white">✕</button>
+    </div>
+    <button id="search" type="button" class="h-10 px-4 rounded-lg bg-[#a3ea2a] text-slate-900 font-bold inline-flex items-center gap-1.5 hover:brightness-110"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</button>
+  </div>
+
+  <div id="noresult" class="hidden text-center text-slate-500 py-10">No threat actors found matching "<span id="noresult-q" class="text-slate-300"></span>".</div>
+  <div id="empty" class="text-center text-slate-600 py-10">Search for a threat actor to view its profile.</div>
+
+  <div id="profile" class="hidden space-y-4">
+    {% if flag %}<div class="rounded-lg border border-[#a3ea2a]/50 bg-[#a3ea2a]/10 px-4 py-3 text-[#d9f99d]">✔ Threat intelligence updated for ShadowFigures. <span class="mono font-bold text-[#a3ea2a] select-all">{{ flag }}</span></div>{% endif %}
+    <div id="intel-banner"></div>
+    <section class="rounded-xl border-2 border-red-500/80 bg-[#140b14] p-5 flex flex-col md:flex-row gap-5">
+      <div class="flex gap-4 flex-1">
+        <span class="w-12 h-12 shrink-0 rounded-lg border-2 border-red-500 text-red-400 font-bold grid place-items-center">SF</span>
+        <div>
+          <div class="flex flex-wrap items-center gap-2"><h2 class="text-lg font-bold text-white">ShadowFigures</h2>
+            <span class="text-[10px] font-bold text-red-300 border border-red-500/60 rounded px-1.5 py-0.5">CRITICAL THREAT</span>
+            <span class="text-[10px] font-bold text-[#a3ea2a] border border-[#a3ea2a]/60 rounded px-1.5 py-0.5">● ACTIVE</span></div>
+          <p class="text-[12px] text-slate-300 mt-2 leading-relaxed">ShadowFigures is a hacking group that specialises in stealing usernames and passwords from organisations. They do this by repeatedly guessing passwords (a technique called brute-forcing) or by using large lists of stolen passwords from previous data breaches. Once they gain access to an account, they either use it themselves or sell it to other criminals. They are known to use automated tools, meaning they can attempt thousands of logins per minute from many different locations at once.</p>
+          <div class="flex flex-wrap items-center gap-2 mt-3 text-[11px]"><span class="text-slate-500">Also known as:</span>
+            <span class="px-2 py-0.5 rounded-full border border-slate-600 text-slate-300">SF-GROUP</span><span class="px-2 py-0.5 rounded-full border border-slate-600 text-slate-300">DARKLOGIN</span><span class="px-2 py-0.5 rounded-full border border-slate-600 text-slate-300">Ghost-0x1</span></div>
+        </div>
+      </div>
+      <dl class="md:w-52 shrink-0 space-y-2.5 text-[11px]">
+        <div><dt class="text-slate-500">FIRST SPOTTED</dt><dd class="text-white">2023-08</dd></div>
+        <div><dt class="text-slate-500">LAST ACTIVE</dt><dd class="text-red-300">2026-11-28</dd></div>
+        <div><dt class="text-slate-500">LIKELY ORIGIN</dt><dd class="text-white">Unknown — possibly Eastern Europe</dd></div>
+        <div><dt class="text-slate-500">GOAL</dt><dd class="text-white">Stealing login credentials</dd></div>
+      </dl>
+    </section>
+
+    <button id="open-update" type="button" class="w-full h-12 rounded-lg bg-[#a3ea2a] text-slate-900 font-bold inline-flex items-center justify-center gap-2 hover:brightness-110">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Update Threat Intelligence — Log a New Incident</button>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="space-y-4">
+        <section class="rounded-lg border border-[#1c2640] bg-[#0b1222] p-4">
+          <h3 class="text-[11px] font-bold tracking-wider text-slate-300 mb-1">🎯 WHO DO THEY TARGET?</h3>
+          <p class="text-[11px] text-slate-500 mb-3">These are the types of organisations ShadowFigures has previously attacked or shown interest in.</p>
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <span class="px-2 py-0.5 rounded-full border border-red-500/60 text-red-300">Banks &amp; Finance</span><span class="px-2 py-0.5 rounded-full border border-red-500/60 text-red-300">Hospitals &amp; Healthcare</span><span class="px-2 py-0.5 rounded-full border border-red-500/60 text-red-300">Government Services</span><span class="px-2 py-0.5 rounded-full border border-red-500/60 text-red-300">Schools &amp; Universities</span></div>
+        </section>
+        <section class="rounded-lg border border-[#1c2640] bg-[#0b1222] p-4">
+          <h3 class="text-[11px] font-bold tracking-wider text-amber-300 mb-1">⚠ WARNING SIGNS TO LOOK FOR</h3>
+          <p class="text-[11px] text-slate-500 mb-3">These are the patterns in logs and alerts that suggest ShadowFigures may be active.</p>
+          <div class="space-y-2 text-[11px]">
+            <div class="rounded border border-[#1c2640] p-2.5"><div class="text-amber-300 font-semibold">Repeated login failures</div><div class="text-slate-400">Hundreds or thousands of failed login attempts in a short space of time.</div></div>
+            <div class="rounded border border-[#1c2640] p-2.5"><div class="text-amber-300 font-semibold">Unusual login times</div><div class="text-slate-400">Login attempts happening in the middle of the night or outside business hours.</div></div>
+            <div class="rounded border border-[#1c2640] p-2.5"><div class="text-amber-300 font-semibold">Logins from many locations</div><div class="text-slate-400">The same account being accessed (or attempted) from lots of different countries simultaneously.</div></div>
+            <div class="rounded border border-[#1c2640] p-2.5"><div class="text-amber-300 font-semibold">Known attacker IP addresses</div><div class="text-slate-400">Requests coming from IP addresses previously linked to this group.</div></div>
+          </div>
+        </section>
+      </div>
+      <div class="space-y-4">
+        <section class="rounded-lg border border-[#1c2640] bg-[#0b1222] p-4">
+          <h3 class="text-[11px] font-bold tracking-wider text-slate-300 mb-1">▤ KNOWN IP ADDRESSES</h3>
+          <p class="text-[11px] text-slate-500 mb-3">These are internet addresses (IPs) that have been used by this group to carry out attacks.</p>
+          <table class="w-full text-[11px]"><thead class="text-slate-500 text-[10px]"><tr><th class="text-start py-1">IP ADDRESS</th><th class="text-start">ORIGIN</th><th class="text-start">LAST SEEN</th><th class="text-start">STATUS</th></tr></thead>
+            <tbody class="divide-y divide-[#1c2640]">
+              <tr><td class="py-1.5 mono text-sky-300 select-all">31.122.195.63</td><td>Unknown / VPN</td><td>2026-11-28</td><td class="text-red-400 font-semibold">Blocked</td></tr>
+              <tr><td class="py-1.5 mono text-sky-300 select-all">198.51.100.42</td><td>Romania</td><td>2026-11-27</td><td class="text-red-400 font-semibold">Blocked</td></tr>
+              <tr><td class="py-1.5 mono text-sky-300 select-all">203.0.113.7</td><td>Unknown / Tor</td><td>2026-11-28</td><td class="text-amber-300 font-semibold">Flagged</td></tr>
+              <tr><td class="py-1.5 mono text-sky-300 select-all">185.220.101.14</td><td>Germany / Tor</td><td>2026-11-25</td><td class="text-red-400 font-semibold">Blocked</td></tr>
+            </tbody></table>
+        </section>
+        <section class="rounded-lg border border-[#1c2640] bg-[#0b1222] p-4">
+          <h3 class="text-[11px] font-bold tracking-wider text-amber-300 mb-1">⚙ HOW THEY ATTACK</h3>
+          <p class="text-[11px] text-slate-500 mb-3">These are the specific techniques this group uses — written in plain English alongside their technical reference codes.</p>
+          <div class="space-y-3 text-[11px]">
+            <div><div class="flex items-center gap-2"><span class="mono text-sky-300 border border-sky-500/40 rounded px-1.5">T1110.001</span><span class="font-bold text-white">Password Guessing</span><span class="ms-auto text-slate-500 border border-slate-700 rounded px-1.5">Credential Access</span></div><p class="text-slate-400 mt-1">The attacker tries to log in by guessing common passwords — like "Password123" or "admin" — over and over until one works.</p></div>
+            <div><div class="flex items-center gap-2"><span class="mono text-sky-300 border border-sky-500/40 rounded px-1.5">T1110.004</span><span class="font-bold text-white">Credential Stuffing</span><span class="ms-auto text-slate-500 border border-slate-700 rounded px-1.5">Credential Access</span></div><p class="text-slate-400 mt-1">The attacker uses a list of usernames and passwords stolen from other websites to try logging in, hoping people reused the same password.</p></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="modal" class="hidden fixed inset-0 bg-black/60 grid place-items-center p-4 z-40">
+  <div class="pop w-full max-w-md rounded-xl border border-[#24304a] bg-[#0b1222] p-5">
+    <div class="flex items-center justify-between mb-1"><h3 class="font-bold text-white">Log a New Incident — ShadowFigures</h3><button data-close class="text-slate-400 hover:text-white">✕</button></div>
+    <p class="text-[11px] text-slate-500 mb-4">Record what this threat actor just did so other analysts know what to look for.</p>
+    <div class="space-y-3">
+      <label class="block"><span class="text-[11px] text-slate-400">Threat actor</span><input value="ShadowFigures" disabled class="mt-1 w-full h-9 rounded border border-[#24304a] bg-[#0a1020] px-3 text-slate-400"></label>
+      <label class="block"><span class="text-[11px] text-slate-400">Targeted page</span><input id="f-page" placeholder="e.g. /home" class="mt-1 w-full h-9 rounded border border-[#24304a] bg-[#070b17] px-3 text-white mono outline-none focus:border-[#a3ea2a]"></label>
+      <label class="block"><span class="text-[11px] text-slate-400">Targeted username</span><input id="f-user" placeholder="e.g. john.smith" class="mt-1 w-full h-9 rounded border border-[#24304a] bg-[#070b17] px-3 text-white mono outline-none focus:border-[#a3ea2a]"></label>
+      <label class="block"><span class="text-[11px] text-slate-400">Technique</span>
+        <select id="f-tech" class="mt-1 w-full h-9 rounded border border-[#24304a] bg-[#070b17] px-2 text-white outline-none"><option>T1110.001 — Password Guessing</option><option>T1110.004 — Credential Stuffing</option></select></label>
+      <p id="f-error" class="hidden text-[12px] text-red-300"></p>
+      <button id="f-submit" type="button" class="w-full h-10 rounded-lg bg-[#a3ea2a] text-slate-900 font-bold hover:brightness-110">Save to Threat Intelligence</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const ALIASES = ['shadowfigures', 'shadow figures', 'sf-group', 'darklogin', 'ghost-0x1'];
+  const q = document.getElementById('q');
+  function search() {
+    const v = q.value.trim();
+    const hit = ALIASES.includes(v.toLowerCase());
+    document.getElementById('empty').classList.toggle('hidden', !!v);
+    document.getElementById('profile').classList.toggle('hidden', !hit);
+    document.getElementById('noresult').classList.toggle('hidden', hit || !v);
+    document.getElementById('noresult-q').textContent = v;
+  }
+  document.getElementById('search').addEventListener('click', search);
+  q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); search(); } });
+  document.getElementById('clear').addEventListener('click', () => { q.value = ''; search(); q.focus(); });
+  const modal = document.getElementById('modal');
+  document.getElementById('open-update').addEventListener('click', () => { modal.classList.remove('hidden'); document.getElementById('f-page').focus(); });
+  modal.addEventListener('click', (e) => { if (e.target === modal || e.target.hasAttribute('data-close')) modal.classList.add('hidden'); });
+  document.getElementById('f-submit').addEventListener('click', async () => {
+    const err = document.getElementById('f-error');
+    const data = await socPost('{% url "labs:defensive:api_intel" %}', {
+      page: document.getElementById('f-page').value, username: document.getElementById('f-user').value });
+    ['page', 'user'].forEach((k) => document.getElementById('f-' + k).classList.remove('border-red-500'));
+    if (!data.ok) {
+      (data.errors || []).forEach((k) => document.getElementById(k === 'page' ? 'f-page' : 'f-user').classList.add('border-red-500'));
+      err.textContent = data.message; err.classList.remove('hidden');
+      modal.firstElementChild.classList.add('shake'); setTimeout(() => modal.firstElementChild.classList.remove('shake'), 400);
+      return;
+    }
+    err.classList.add('hidden');
+    modal.classList.add('hidden');
+    const b = document.getElementById('intel-banner');
+    b.innerHTML = '';
+    const div = document.createElement('div');
+    div.className = 'pop rounded-lg border border-[#a3ea2a]/50 bg-[#a3ea2a]/10 px-4 py-3 text-[#d9f99d]';
+    div.append('✔ ' + data.message + ' ');
+    const flag = document.createElement('span'); flag.className = 'mono font-bold text-[#a3ea2a] select-all'; flag.textContent = data.flag;
+    div.appendChild(flag); b.appendChild(div);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  {% if flag %}q.value = 'ShadowFigures'; search();{% endif %}
+</script>
+{% endblock %}

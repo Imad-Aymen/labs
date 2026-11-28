@@ -1,0 +1,18 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Fake Bank{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'labs/css/tailwind.css' %}">
+  <style>
+    body { font-family: 'Source Sans 3', system-ui, sans-serif; }
+    @keyframes pop { from { transform: scale(.7); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+    .pop { animation: pop .35s cubic-bezier(.2,1.4,.4,1); }
+  </style>
+</head>
+<body class="bg-white text-slate-800 min-h-screen">
+  {% block body %}{% endblock %}
+</body>
+</html>

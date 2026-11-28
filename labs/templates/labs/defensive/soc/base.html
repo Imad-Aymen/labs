@@ -1,0 +1,40 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}FakeBank SOC{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'labs/css/tailwind.css' %}">
+  <style>
+    body { font-family: Ubuntu, system-ui, sans-serif; background: #070b17; }
+    ::-webkit-scrollbar { width: 9px; } ::-webkit-scrollbar-thumb { background: #243049; border-radius: 8px; }
+    .mono { font-family: 'Ubuntu Mono', ui-monospace, monospace; }
+    @keyframes shake { 20%,60% { transform: translateX(-5px) } 40%,80% { transform: translateX(5px) } }
+    .shake { animation: shake .35s; }
+    @keyframes pop { from { transform: scale(.9); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+    .pop { animation: pop .25s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-200 text-[13px]">
+  {% block body %}{% endblock %}
+  <div id="soc-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg text-sm font-semibold shadow-2xl"></div>
+  <script>
+    window.socPost = async function (url, body) {
+      const res = await fetch(url, {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': document.querySelector('meta[name=csrf-token]').content },
+        body: JSON.stringify(body || {})
+      });
+      return res.json();
+    };
+    window.socToast = function (msg, ok) {
+      const t = document.getElementById('soc-toast');
+      t.textContent = msg;
+      t.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg text-sm font-semibold shadow-2xl ' + (ok ? 'bg-[#a3ea2a] text-slate-900' : 'bg-red-500 text-white');
+      clearTimeout(t._t); t._t = setTimeout(() => t.classList.add('hidden'), 3500);
+    };
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
